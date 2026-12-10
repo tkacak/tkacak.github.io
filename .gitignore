@@ -1,0 +1,5 @@
+# LaTeX build byproducts
+cv_source/*.aux
+cv_source/*.log
+cv_source/*.out
+cv_source/cv_kacak.pdf
