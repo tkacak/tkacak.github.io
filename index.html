@@ -370,12 +370,11 @@ href="https://rpubs.com/tugaykacak">RPubs</a></li>
 <div id="research-over-time" class="section level2">
 <h2>Research over time</h2>
 <p class="stream-intro">How these four lines have shifted in emphasis
-since my first conference talk in 2023, sized by how many papers, talks
-and manuscripts touch each theme per year — an approximate picture, not
-a tracked metric.</p>
+since my first conference talk in 2023, counted from my publications,
+talks, and current manuscripts by year.</p>
 <div class="stream-card">
-<p class="stream-sub">Hover or tap a year for the breakdown · relative
-scale, not a literal count</p>
+<p class="stream-sub">Hover or tap a year for the breakdown · counts of
+papers, talks, and manuscripts touching each theme</p>
 <svg id="stream-chart" viewBox="0 0 820 380" role="img" aria-label="Stream graph of four research themes from 2023 to 2026"></svg>
 <div class="stream-legend" id="stream-legend"></div>
 </div>
@@ -455,10 +454,16 @@ human rater agreement in educational assessment</em> is out in
 <li><strong>2026</strong> — <em>Easing the burden</em> (PISA 2022,
 teacher self-efficacy) published in the <strong>Journal of Teacher
 Education and Lifelong Learning</strong>.</li>
+</ul>
+<details class="news-older">
+<summary>Older news</summary>
+<ul>
 <li><strong>2025</strong> — Cross-loadings and factor retention paper
 accepted in <strong>Psihologija</strong>.</li>
 <li><strong>2025</strong> — Virtual poster presented at <strong>AERA
 2025</strong> (exploratory graph analysis with mixed-format data).</li>
+</ul>
+</details>
 </ul>
 <hr />
 <p>Thanks for stopping by. Corrections and collaboration ideas are
@@ -478,11 +483,19 @@ always welcome.</p>
   // before a cached copy of style.css has picked up new tokens, and an
   // undefined var() on the (inherited) color property would silently fall
   // back to the inherited near-white ink, painting every band the same.
+  //
+  // Values are real yearly counts (journal articles + preprints + talks,
+  // by their listed year) of items whose title/method matches each theme;
+  // manuscripts without a fixed year (under review, in preparation, and
+  // the 2027 conference submission) are counted in the current year 2026,
+  // since they represent live work in progress. An item can count toward
+  // two themes when its title names both explicitly (e.g. a factor
+  // mixture model, or a psychometric-network study on large-scale data).
   var series = [
-    { key: "factor",  name: "Factor analytic framework", color: "#4a90f0", textOn: "light", values: [3, 5, 5, 4.5] },
-    { key: "mixture", name: "Mixture modeling",           color: "#e8703a", textOn: "light", values: [0, 0, 0.3, 2.5] },
-    { key: "network", name: "Network psychometrics",      color: "#22b586", textOn: "light", values: [0, 0.3, 0.8, 1.5] },
-    { key: "large",   name: "Large-scale assessment",     color: "#e0a319", textOn: "dark",  values: [0, 1.5, 3, 4] }
+    { key: "factor",  name: "Factor analytic framework", color: "#4a90f0", textOn: "light", values: [0, 4, 2, 12] },
+    { key: "mixture", name: "Mixture modeling",           color: "#e8703a", textOn: "light", values: [0, 0, 0, 2] },
+    { key: "network", name: "Network psychometrics",      color: "#22b586", textOn: "light", values: [0, 0, 0, 2] },
+    { key: "large",   name: "Large-scale assessment",     color: "#e0a319", textOn: "dark",  values: [0, 1, 2, 9] }
   ];
   var LINE_COLOR = "#333333";
   var SOFT_COLOR = "#a6a6a6";
@@ -554,7 +567,7 @@ always welcome.</p>
       })
       .attr("d", area);
 
-    var labelFrac = 0.8;
+    var labelFrac = 0.92;
     var labelYear = years[0] + labelFrac * (years[years.length - 1] - years[0]);
     var nearest = oversampledRows.reduce(function (a, b) {
       return Math.abs(b.year - labelYear) < Math.abs(a.year - labelYear) ? b : a;
@@ -580,7 +593,7 @@ always welcome.</p>
       .text(function (d) {
         var s = series.find(function (s) { return s.key === d.key; });
         var thickness = d[nearestIdx][1] - d[nearestIdx][0];
-        return thickness > 0.35 ? s.name : "";
+        return thickness > 1.2 ? s.name : "";
       });
 
     g.append("line")
