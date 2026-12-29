@@ -361,6 +361,24 @@ pre:not([class]) {
   line-height: 1.5;
 }
 
+/* ---------- News archive ---------- */
+.news-older {
+  margin-top: 4px;
+}
+.news-older summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: .9rem;
+  padding: 4px 0;
+}
+.news-older summary:hover {
+  color: #b3d1ff;
+}
+.news-older ul {
+  margin-top: 8px;
+}
+
 /* ---------- Small screens ---------- */
 @media (max-width: 700px) {
   .hero-photo {
